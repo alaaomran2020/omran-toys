@@ -94,14 +94,46 @@ export default function Home() {
   // Filtered categories lists
   const categories = ["الكل", "تعليمية", "حركة وروبوتات", "إبداع ورسم"];
 
+  // Normalize Arabic and English text for professional search
+  const normalizeText = (text: string): string => {
+    if (!text) return "";
+    return text
+      .toLowerCase()
+      .trim()
+      // Normalize different Alif shapes to standard bare Alif
+      .replace(/[أإآا]/g, "ا")
+      // Normalize Teh Marbuta to Heh
+      .replace(/ة/g, "ه")
+      // Normalize Alif Maqsura to Yeh
+      .replace(/ى/g, "ي")
+      // Remove Arabic diacritics (Fatha, Damma, Kasra, Shadda, Sukun, Tanween)
+      .replace(/[\u064B-\u0652]/g, "")
+      // Convert multiple spaces to a single space
+      .replace(/\s+/g, " ");
+  };
+
   const filteredProducts = useMemo(() => {
+    const normalizedQuery = normalizeText(searchQuery);
+    const queryTokens = normalizedQuery.split(" ").filter(Boolean);
+
     return products.filter((product) => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.description.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory =
         selectedCategory === "الكل" || product.category === selectedCategory;
-      return matchesSearch && matchesCategory;
+
+      if (!matchesCategory) return false;
+      if (queryTokens.length === 0) return true;
+
+      const normalizedName = normalizeText(product.name);
+      const normalizedDesc = normalizeText(product.description);
+      const normalizedCat = normalizeText(product.category);
+
+      // Support search-as-you-type where every token in the query must match at least one product field
+      return queryTokens.every(
+        (token) =>
+          normalizedName.includes(token) ||
+          normalizedDesc.includes(token) ||
+          normalizedCat.includes(token)
+      );
     });
   }, [products, searchQuery, selectedCategory]);
 
