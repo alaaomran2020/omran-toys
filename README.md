@@ -1,49 +1,36 @@
-# 🧸 متجر شركة عمران التجارية لألعاب الأطفال | Omran Toys Store
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+## Getting Started
 
-واجهة متجر إلكتروني متكاملة وعصرية لـ **شركة عمران التجارية** المتخصصة في تجارة وتوزيع لعب الأطفال والألعاب التعليمية. تم تصميم المتجر بأسلوب ناعم ومرح يعكس ثقة الأهل وجاذبية الأطفال، مع الاعتماد الكامل على لغات الويب الأساسية دون تعقيد.
+First, run the development server:
 
----
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## 🌟 المميزات الرئيسية (Key Features)
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-* **تصميم متجاوب بالكامل (Responsive Design):** يتكيف تلقائياً مع جميع الشاشات (الهواتف، الأجهزة اللوحية، والشاشات الكبيرة).
-* **دعم لغوي كامل (RTL Support):** محاذاة وتصميم مخصص للغة العربية من اليمين إلى اليسار.
-* **نظام متغيرات CSS حديث (`:root`):** سهولة تعديل الألوان العامة (البرتقالي المرح والكحلي الملكي) والظلال في مكان واحد.
-* **تجربة مستخدم تفاعلية (Interactive UI):**
-  * مؤثرات بصريّة أنيقة عند حركية الماوس (Hover Transitions).
-  * شريط بحث ذكي وزر إضافة للمفضلة.
-  * عداد كمية تفاعلي وجداول سلة تسوق منظمة.
-* **صفحات متجر متكاملة:**
-  * **الرئيسية (`index.html`):** البانر الترويجي، كروت التصنيفات، والمنتجات الأكثر مبيعاً.
-  * **تفاصيل المنتج (`product-details.html`):** معارض الصور، التقييمات، والوصف.
-  * **سلة التسوق (`cart.html`):** جدول المنتجات وملخص الطلب الحسابي.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
----
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## 🛠️ التقنيات المستخدمة (Tech Stack)
+## Learn More
 
-| التقنية | الاستخدام |
-| :--- | :--- |
-| **HTML5** | الهيكل البنائي للصفحات مع وسم الدلالات (Semantic Tags) |
-| **CSS3 (Pure CSS)** | التنسيقات العامة، المتغيرات، والحركات التفاعلية |
-| **Bootstrap 4.6** | تصميم الشبكة المرنة (Grid System) وعناصر الواجهة |
-| **FontAwesome 5** | أيقونات واجهة المستخدم الاحترافية |
+To learn more about Next.js, take a look at the following resources:
 
----
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## 📁 هيكلية المشروع (Project Structure)
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-```text
-omran-toys-store/
-│
-├── index.html              # الصفحة الرئيسية للمتجر
-├── product-details.html    # صفحة عرض تفاصيل المنتج
-├── cart.html               # صفحة سلة التسوق
-├── style.css               # ملف التنسيقات الموحد (Pure CSS)
-├── script.js               # ملف التفاعلية والحسابات تلقائياً (JS)
-└── README.md               # توثيق المشروع
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
